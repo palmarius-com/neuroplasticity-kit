@@ -141,7 +141,7 @@ In `_session/kit/tools/` (PowerShell):
 | Script | Does | Changes files |
 |---|---|---|
 | `start.ps1` | Report at session start | appends one journal line |
-| `check.ps1` | Names, line width, tasks, journal, kit unchanged | no |
+| `check.ps1` | Names, line width, tasks, journal, private folders ignored, kit unchanged | no |
 | `times.ps1` | Journal to `timetable.md` | that one file |
 | `task.ps1` | Open, close, switch a task; index | task files, journal, index |
 | `renumber.ps1` | New number for a task after a pull | task file, journal |

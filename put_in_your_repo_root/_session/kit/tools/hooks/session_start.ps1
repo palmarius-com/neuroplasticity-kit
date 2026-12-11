@@ -27,7 +27,16 @@ if ($source -eq 'compact') {
     Write-Output "3. Ask only the gaps the report below lists. This is not a new session: no other start questions."
     Write-Output "4. Read the current task file and the last 20 journal lines, then continue that task. Say in one line that the rules were read again."
 } else {
-    Write-Output "3. Follow core.md 'Session Start': ask open gaps with the question tool, ask for work done without the assistant."
+    $notTracked = $false
+    try {
+        . (Join-Path $tools 'lib.ps1')
+        $notTracked = Test-TimeNotTracked (Join-Path $root '_session\this_repo\baseline.md')
+    } catch { }
+    if ($notTracked) {
+        Write-Output "3. Follow core.md 'Session Start'. Time is not tracked here (baseline.md): no gap questions, no question about work done without the assistant."
+    } else {
+        Write-Output "3. Follow core.md 'Session Start': ask open gaps with the question tool, ask for work done without the assistant."
+    }
     Write-Output "4. Then continue the task named below. Say in one line that the start was done."
 }
 Write-Output "----- start.ps1 -----"

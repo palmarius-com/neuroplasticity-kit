@@ -51,7 +51,12 @@ foreach ($line in $todo) { Write-Output ("TODO: {0}" -f $line) }
 $tasks = @(Get-TaskFiles)
 $open = @($tasks | Where-Object { $_.State -eq 'open' })
 $journal = @(Read-Journal)
+foreach ($bad in $script:SkippedJournalLines) {
+    Write-Output ("WARN: journal line {0} has a timecode that is not a real date and time: skipped. Run check.ps1." -f $bad)
+}
 Write-Output ("Tasks: {0} open, {1} closed. Current task: {2}. Next free: {3}" -f $open.Count, ($tasks.Count - $open.Count), (Get-CurrentTask), (Get-NextTaskId))
+$notTracked = Test-TimeNotTracked (Join-Path $p.This 'baseline.md')
+if ($notTracked) { Write-Output 'Time: not tracked (baseline.md). No gap questions, no question about work done without the assistant.' }
 
 if ($journal.Count -eq 0) {
     Write-Output 'Journal: empty. This is the first session.'
@@ -77,18 +82,20 @@ if ($journal.Count -eq 0) {
     }
     if ($shown -eq 0) { Write-Output '  (none)' }
 
-    # Gaps to ask the user about
-    $gaps = @(Get-OpenGaps $journal)
-    if ($since -gt 2) {
-        $gaps += [pscustomobject]@{ After = $last.Code; Until = 'now'; Hours = $since; TaskBefore = $last.Task; TaskAfter = '' }
-    }
-    if ($gaps.Count -gt 0) {
-        Write-Output ("Open gaps over 2 hours: {0}. ASK THE USER (rules/tasks.md, Gaps):" -f $gaps.Count)
-        foreach ($gap in ($gaps | Select-Object -Last 5)) {
-            Write-Output ("  after {0} ({1}) until {2}: {3} hours unaccounted" -f $gap.After, $gap.TaskBefore, $gap.Until, (Format-Hours $gap.Hours))
+    # Gaps to ask the user about; none when the project does not track time
+    if (-not $notTracked) {
+        $gaps = @(Get-OpenGaps $journal)
+        if ($since -gt 2) {
+            $gaps += [pscustomobject]@{ After = $last.Code; Until = 'now'; Hours = $since; TaskBefore = $last.Task; TaskAfter = '' }
         }
-    } else {
-        Write-Output 'Open gaps over 2 hours: none.'
+        if ($gaps.Count -gt 0) {
+            Write-Output ("Open gaps over 2 hours: {0}. ASK THE USER (rules/tasks.md, Gaps):" -f $gaps.Count)
+            foreach ($gap in ($gaps | Select-Object -Last 5)) {
+                Write-Output ("  after {0} ({1}) until {2}: {3} hours unaccounted" -f $gap.After, $gap.TaskBefore, $gap.Until, (Format-Hours $gap.Hours))
+            }
+        } else {
+            Write-Output 'Open gaps over 2 hours: none.'
+        }
     }
 }
 

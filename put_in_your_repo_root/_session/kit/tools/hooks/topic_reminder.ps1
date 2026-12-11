@@ -18,7 +18,7 @@ $topics = @(
     @{ File = 'tasks.md';     Words = 'task|aufgabe|finding|gap|journal|timetable' },
     @{ File = 'working.md';   Words = 'plan\b|proposal|vorschlag|discuss|decision|entscheid' },
     @{ File = 'facts.md';     Words = 'number|zahl|source|quelle|price|preis|datasheet|measure|messung' },
-    @{ File = 'capture.md';   Words = 'screenshot|picture|photo|foto|image|bild|attachment|anhang|\.msg|mail|log\b' },
+    @{ File = 'capture.md';   Words = 'screenshot|picture|photo|foto|image|bild|attachment|anhang|\.msg|mail|\blogs?\b' },
     @{ File = 'files.md';     Words = 'script|\.ps1|\.py|rename|folder|ordner|new file|neue datei' },
     @{ File = 'git.md';       Words = 'commit|push|pull|branch|merge|rebase|\bgit\b|stage' },
     @{ File = 'debugging.md'; Words = 'bug|crash|hang|fault|stack trace|debug|fehler' },

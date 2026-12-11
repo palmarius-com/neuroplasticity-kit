@@ -5,6 +5,7 @@ Kit file. Name and timecode formats are in `core.md`.
 - Line width of markdown: the value in `_session/user/preferences.md`
   (default 80 characters, hard limit 100, tables exempt). Over the hard
   limit needs the user's approval.
+  Journal lines are exempt as well: the journal is append-only.
 - The reason for a line width is stable diffs: do not reflow unchanged
   paragraphs. Add new text as its own sentence or paragraph.
 - Huge or blob-heavy files: never read whole. Map line lengths, preview

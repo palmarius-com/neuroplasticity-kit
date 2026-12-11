@@ -98,7 +98,7 @@ exact thing, or confirmed after being asked.
    task T001 (project survey).
 4. Open gaps reported by the start script: ask the user with the question
    tool (`rules/tasks.md`, "Gaps"). Ask also for work done without the
-   assistant.
+   assistant. Neither when `baseline.md` sets `time` to "Not tracked".
 5. Reply with a short summary and ask only: "Anything changed since last
    session?" and whether to continue the last open task.
 
